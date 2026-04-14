@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>site das cores</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="menu-btn" id="menuBtn">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+
+    <div class="modal" id="modal">
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h2>📐 Conversores de Cor</h2>
+                <button class="close-modal" id="closeModal">✕</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- RGB -->
+                <div class="converter-section">
+                    <h3>RGB</h3>
+                    <div class="input-group">
+                        <label>R</label>
+                        <input type="number" id="r" min="0" max="255" step="1">
+                        <input type="range" id="rSlider" min="0" max="255" step="1" class="slider">
+                    </div>
+                    <div class="input-group">
+                        <label>G</label>
+                        <input type="number" id="g" min="0" max="255" step="1">
+                        <input type="range" id="gSlider" min="0" max="255" step="1" class="slider">
+                    </div>
+                    <div class="input-group">
+                        <label>B</label>
+                        <input type="number" id="b" min="0" max="255" step="1">
+                        <input type="range" id="bSlider" min="0" max="255" step="1" class="slider">
+                    </div>
+                </div>
+
+                <!-- CMYK -->
+                <div class="converter-section">
+                    <h3>CMYK (%)</h3>
+                    <div class="input-group">
+                        <label>C</label>
+                        <input type="number" id="c" step="0.1" min="0" max="100">
+                        <input type="range" id="cSlider" min="0" max="100" step="0.1" class="slider">
+                    </div>
+                    <div class="input-group">
+                        <label>M</label>
+                        <input type="number" id="m" step="0.1" min="0" max="100">
+                        <input type="range" id="mSlider" min="0" max="100" step="0.1" class="slider">
+                    </div>
+                    <div class="input-group">
+                        <label>Y</label>
+                        <input type="number" id="y" step="0.1" min="0" max="100">
+                        <input type="range" id="ySlider" min="0" max="100" step="0.1" class="slider">
+                    </div>
+                    <div class="input-group">
+                        <label>K</label>
+                        <input type="number" id="k" step="0.1" min="0" max="100">
+                        <input type="range" id="kSlider" min="0" max="100" step="0.1" class="slider">
+                    </div>
+                </div>
+
+                <!-- HSL -->
+                <div class="converter-section">
+                    <h3>HSL</h3>
+                    <div class="input-group">
+                        <label>H (°)</label>
+                        <input type="number" id="hueHsl" min="0" max="360" step="1">
+                        <input type="range" id="hueHslSlider" min="0" max="360" step="1" class="slider">
+                    </div>
+                    <div class="input-group">
+                        <label>S (%)</label>
+                        <input type="number" id="satHsl" step="0.5" min="0" max="100">
+                        <input type="range" id="satHslSlider" min="0" max="100" step="0.5" class="slider">
+                    </div>
+                    <div class="input-group">
+                        <label>L (%)</label>
+                        <input type="number" id="lightHsl" step="0.5" min="0" max="100">
+                        <input type="range" id="lightHslSlider" min="0" max="100" step="0.5" class="slider">
+                    </div>
+                </div>
+
+                <!-- HSV -->
+                <div class="converter-section">
+                    <h3>HSV</h3>
+                    <div class="input-group">
+                        <label>H (°)</label>
+                        <input type="number" id="hueHsv" min="0" max="360" step="1">
+                        <input type="range" id="hueHsvSlider" min="0" max="360" step="1" class="slider">
+                    </div>
+                    <div class="input-group">
+                        <label>S (%)</label>
+                        <input type="number" id="satHsv" step="0.5" min="0" max="100">
+                        <input type="range" id="satHsvSlider" min="0" max="100" step="0.5" class="slider">
+                    </div>
+                    <div class="input-group">
+                        <label>V (%)</label>
+                        <input type="number" id="valHsv" step="0.5" min="0" max="100">
+                        <input type="range" id="valHsvSlider" min="0" max="100" step="0.5" class="slider">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="app">
+        <header class="header">
+            <h1 class="site-title">site das cores</h1>
+            <p class="subtitle">clique na roda · a cor muda o fundo</p>
+        </header>
+
+        <main class="main">
+            <div class="wheel-section">
+                <canvas id="colorWheel" width="450" height="450"></canvas>
+                <div class="wheel-hint">✨ clique em qualquer lugar da roda</div>
+            </div>
+
+            <div class="preview-section">
+                <div class="preview-card">
+                    <div class="selected-color" id="selectedColor"></div>
+                    <div class="color-info">
+                        <div class="hex-area">
+                            <span class="label">HEX</span>
+                            <span class="hex-code" id="hexCode">#3A70B4</span>
+                        </div>
+                        <div class="rgb-area">
+                            <div class="rgb-badge" id="rBadge">R: 58</div>
+                            <div class="rgb-badge" id="gBadge">G: 112</div>
+                            <div class="rgb-badge" id="bBadge">B: 180</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

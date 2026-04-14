@@ -1,0 +1,336 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    background: #1a1a2e;
+    transition: background 0.1s ease;
+}
+
+.menu-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    background: #2a2a3e;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+}
+
+.menu-btn:hover {
+    background: #3a3a4e;
+    transform: scale(1.05);
+}
+
+.menu-btn .bar {
+    width: 22px;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 90%;
+    max-width: 950px;
+    max-height: 85vh;
+    border-radius: 24px;
+    z-index: 300;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.modal.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 85vh;
+    transition: background 0.15s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h2 {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.close-modal {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    font-size: 1.3rem;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.modal-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.converter-section {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 16px;
+    padding: 1rem;
+}
+
+.converter-section h3 {
+    color: white;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.input-group {
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.input-group label {
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.8);
+    min-width: 30px;
+}
+
+.input-group input[type="number"] {
+    width: 70px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.4rem;
+    border-radius: 8px;
+    text-align: center;
+    font-family: monospace;
+    font-size: 0.75rem;
+}
+
+.input-group input[type="number"]:focus {
+    outline: none;
+    border-color: white;
+}
+
+.slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    -webkit-appearance: none;
+}
+
+.app {
+    min-height: 100vh;
+}
+
+.header {
+    text-align: center;
+    padding: 2rem 1rem 1rem 1rem;
+}
+
+.site-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 0.5rem;
+}
+
+.main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.wheel-section {
+    flex: 1;
+    min-width: 350px;
+    text-align: center;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    cursor: crosshair;
+}
+
+canvas:hover {
+    transform: scale(1.02);
+}
+
+.wheel-hint {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.preview-section {
+    flex: 0.6;
+    min-width: 220px;
+}
+
+.preview-card {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 20px;
+    padding: 1.5rem;
+}
+
+.selected-color {
+    width: 100%;
+    height: 150px;
+    border-radius: 12px;
+    background: #3a70b4;
+    margin-bottom: 1rem;
+}
+
+.color-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.hex-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.hex-code {
+    font-family: monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+}
+
+.rgb-area {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.rgb-badge {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 0.5rem;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-family: monospace;
+    color: white;
+}
+
+@media (max-width: 800px) {
+    .main {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    .site-title {
+        font-size: 1.5rem;
+    }
+    
+    .modal-body {
+        grid-template-columns: 1fr;
+    }
+}
